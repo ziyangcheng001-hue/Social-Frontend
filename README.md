@@ -47,10 +47,13 @@ This project is open-sourced under the **MIT License**. You are free to conduct 
 
 ---
 
-### 赞助支持 | Support
+### 加入官方群 | Community
 
-如果您认可 Yu-Ni OS 的开源设计理念并希望支持后续的演进，欢迎通过扫描下方渠道提供捐赠：
-If you endorse the open-source design philosophy of Yu-Ni OS and wish to support its future evolution, you are welcome to scan the channel below to make a donation:
-USDT: TRC20:TBQ7mRU18cEKv1ABwwSbNrgyyBhczAtGks BSC:0xfa21c5a56231680a0b655c3be9d81242764f7c21
-or：
-<img width="1242" height="1686" alt="1" src="https://github.com/user-attachments/assets/05dbf42a-fbb1-42f4-9740-0119856f7ae1" />
+如果你认可 Yu-Ni OS 的开源设计理念，欢迎加入屿你官方群交流反馈：
+If you support the Yu-Ni OS open-source project, join the official YuNi group for discussion and feedback:
+
+QQ群：1103666883
+
+[点击链接加入群聊【屿你官方群】](https://qm.qq.com/q/3hVJzbazw4)
+
+本仓库仅公开前端页面、样式、脚本和必要的静态素材；登录页面、后端、数据库、配置和运行数据不在仓库中。
