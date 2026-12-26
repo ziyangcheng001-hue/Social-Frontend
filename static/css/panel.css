@@ -252,7 +252,7 @@
             user-select: text !important;
             -webkit-user-select: text !important;
         }
-        /* 设置页下拉框 — 基础过渡 */
+        /* Settings page dropdown -- base transition */
         
         select[id^="sel-"] {
             transition: border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
@@ -372,7 +372,7 @@
             z-index: 0;
             background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
         }
-        /* ── 隐私扩展 ── */
+        /* -- Privacy extensions -- */
         
         body.no-search-vis {
             /* filtered in search results JS-side */
@@ -407,7 +407,7 @@
         body.share-confirm-on {
             /* JS adds confirm dialog before share */
         }
-        /* ── 通知扩展 ── */
+        /* -- Notification extensions -- */
         
         body.desktop-notify-on {
             /* JS handles Notification API */
@@ -473,7 +473,7 @@
         body.haptic-on {
             /* JS uses navigator.vibrate on interactions */
         }
-        /* ── 消息&聊天 ── */
+        /* -- Messages & chat -- */
         
         body.bubble-classic .msg-bubble {
             border-radius: 4px 18px 18px 18px !important;
@@ -522,7 +522,7 @@
         body.dbl-click-reply {
             /* JS handles dblclick on messages */
         }
-        /* ── 内容&浏览 ── */
+        /* -- Content & browsing -- */
         
         body.sort-popular .post-card,
         body.sort-random .post-card {
@@ -558,7 +558,7 @@
         body.draft-autosave-on {
             /* JS auto-saves draft on input */
         }
-        /* ── 辅助扩展 ── */
+        /* -- Accessibility extensions -- */
         
         body.no-sound-vib .sound-wave,
         body.no-sound-vib .vibrate-indicator {
@@ -582,7 +582,7 @@
         body.no-swipe {
             touch-action: auto !important;
         }
-        /* ── 存储扩展 ── */
+        /* -- Storage extensions -- */
         
         body.auto-clean-on {
             /* JS handles old message cleanup */
@@ -591,7 +591,7 @@
         body.offline-mode-on {
             /* JS caches content for offline */
         }
-        /* ── 账号安全 ── */
+        /* -- Account security -- */
         
         body.login-notify-on {
             /* server-driven, flag saved */
@@ -600,7 +600,7 @@
         body.activity-log-on {
             /* JS logs activity to localStorage */
         }
-        /* ── 免打扰时段 ── */
+        /* -- Do-not-disturb hours -- */
         
         body.hide-last-seen .last-seen-time {
             display: none !important;
@@ -626,7 +626,7 @@
         body {
             animation: fadeIn 0.35s var(--ease);
         }
-        /* Button White Mode (背景音乐关闭时) — add transitions so the shift isn't a hard cut */
+        /* Button White Mode (when background music is off) -- add transitions so the shift isn't a hard cut */
         
         .btn-sm,
         .btn-full,
@@ -688,8 +688,8 @@
             background: #ffffff !important;
             color: var(--red) !important;
         }
-        /* 暗黑模式 + 白底按钮 冲突修复：当两者同时激活时，使用深色背景
-           避免白色按钮 + 浅色文字导致文字完全不可见 */
+        /* Dark mode + white button conflict fix: when both active, use dark background
+           to avoid white button + light text making text invisible */
         
         body.dark.btn-white-mode .btn-sm,
         body.dark.btn-white-mode .btn-full,
@@ -1688,7 +1688,7 @@
         }
 
         .post-card.realtime-post { animation: commentEnter 0.46s var(--spring); }
-        /* 删除评论时的渐隐+收缩动画 */
+        /* Fade + shrink animation when deleting a comment */
         
         .comment-item.deleting {
             opacity: 0;
@@ -1826,7 +1826,7 @@
         .cmt-send:active {
             transform: scale(0.94);
         }
-        /* 评论回复 */
+        /* Comment replies */
         
         .comment-reply {
             margin-left: 36px;
@@ -1902,7 +1902,7 @@
         .cmt-del-btn:hover {
             color: var(--red);
         }
-        /* 评论三点菜单 */
+        /* Comment three-dot menu */
         
         .cmt-menu-wrap {
             position: relative;
@@ -3431,9 +3431,9 @@
             background: rgba(0, 0, 0, 0.07);
             margin: 20px 0;
         }
-        /* ═══════════════════════════════════════════════════
-   CONTEXT MENU (右键/更多菜单)
-═══════════════════════════════════════════════════ */
+        /* ===================================================
+   CONTEXT MENU (right-click / more menu)
+=================================================== */
         
         .ctx-menu {
             position: fixed;
@@ -3662,9 +3662,9 @@
         .modal.large {
             max-width: 680px;
         }
-        /* ═════════════════════════════════════════════════════
-           极致完美主义：苹果风液态玻璃私信 UI
-           ═════════════════════════════════════════════════════ */
+        /* =====================================================
+           Perfectionist Apple-style liquid glass DM UI
+           ===================================================== */
         
          :root {
             --ios-blue: #0A84FF;
@@ -3674,7 +3674,7 @@
             --glass-border: rgba(255, 255, 255, 0.3);
             --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
         }
-        /* 黑暗模式适配 */
+        /* Dark mode adaptation */
         
         @media (prefers-color-scheme: dark) {
              :root {
@@ -3701,7 +3701,7 @@
             overflow: hidden;
             transform: translateZ(0);
             animation: cardIn 0.5s var(--spring) backwards;
-            /* 切换回聊天视图时重新播放入场动画 */
+            /* Replay entrance animation when switching back to chat view */
             .chat-container.view-enter {
                 animation: chatEnter 0.4s var(--spring) forwards;
             }
@@ -3716,7 +3716,7 @@
                 }
             }
         }
-        /* 左侧会话/好友列表 */
+        /* Left conversation/friend list */
         
         .chat-sidebar {
             width: 280px;
@@ -3796,7 +3796,7 @@
             border-radius: 10px;
             border: 2px solid white;
         }
-        /* 右侧聊天主区域 */
+        /* Right chat main area */
         
         .chat-main {
             flex: 1;
@@ -3861,7 +3861,7 @@
             background: rgba(0, 0, 0, 0.15);
             border-radius: 10px;
         }
-        /* 主面板内置 Chat 消息容器 */
+        /* Main panel built-in Chat message container */
         
         #chat-messages-box {
             align-items: flex-start;
@@ -3872,7 +3872,7 @@
             opacity: 1;
             transform: none;
         }
-        /* 新发送消息的飞入动画 — 用 !important 覆盖 #chat-messages-box 的 animation:none */
+        /* Fly-in animation for newly sent messages -- !important overrides #chat-messages-box animation:none */
         
         .msg-row.msg-fly-in {
             animation: msgFlyIn 0.35s var(--spring) !important;
@@ -3895,7 +3895,7 @@
             background: rgba(255, 255, 255, 0.18);
             color: #f2f2f7;
         }
-        /* 简易气泡（兼容旧格式） */
+        /* Simple bubble (legacy format compatible) */
         
         #chat-messages-box>.msg {
             align-self: flex-start;
@@ -3919,7 +3919,7 @@
             background: rgba(255, 255, 255, 0.12);
             color: var(--text);
         }
-        /* 苹果风气泡核心实现 */
+        /* Apple-style bubble core implementation */
         
         .msg-row {
             display: flex;
@@ -3953,14 +3953,14 @@
             word-break: break-word;
             overflow-wrap: break-word;
         }
-        /* 对方的气泡 */
+        /* Other party's bubble */
         
         .msg-row:not(.mine) .msg-bubble {
             background: var(--ios-gray);
             color: var(--ios-gray-dark);
             border-bottom-left-radius: 4px;
         }
-        /* 自己的气泡 */
+        /* Own bubble */
         
         .msg-row.mine .msg-bubble {
             background: var(--ios-blue);
@@ -3980,7 +3980,7 @@
         .msg-row.mine .msg-meta {
             flex-direction: row-reverse;
         }
-        /* 底部输入框 */
+        /* Bottom input box */
         
         .chat-input-area {
             padding: 16px 20px;
@@ -4039,7 +4039,7 @@
         .chat-send-btn:active {
             transform: scale(0.9);
         }
-        /* ── 身份牌 ── */
+        /* -- Identity badge -- */
         
         .identity-badge {
             display: inline-flex;
@@ -4067,7 +4067,7 @@
         body.dark .id-tag {
             background: rgba(255, 255, 255, 0.1);
         }
-        /* ── 设置页面 ── */
+        /* -- Settings page -- */
         
         .settings-page {
             max-width: 820px;
@@ -4410,7 +4410,7 @@
             .passkey-item { grid-template-columns: 34px minmax(0,1fr); padding: 10px 0; }
             .passkey-item .settings-btn { grid-column: 2; justify-self: start; }
         }
-        /* ── 排行榜 ── */
+        /* -- Leaderboard -- */
         
         .lb-tabs {
             display: flex;
@@ -4578,7 +4578,7 @@
             border-radius: 12px;
             cursor: pointer;
         }
-        /* ── 通知弹窗 ── */
+        /* -- Notification popup -- */
         
         .notif-popup {
             position: fixed;
@@ -4657,7 +4657,7 @@
         body.dark .np-btn.dismiss {
             background: rgba(255, 255, 255, 0.1);
         }
-        /* ── 三横线菜单 ── */
+        /* -- Hamburger menu -- */
         
         .trio-menu {
             position: absolute;
@@ -4726,7 +4726,7 @@
         body.dark .trio-menu .trio-item:hover {
             background: rgba(255, 255, 255, 0.06);
         }
-        /* ── 消息引用 ── */
+        /* -- Message quoting -- */
         
         .quote-bubble {
             background: rgba(0, 0, 0, 0.04);
@@ -4759,7 +4759,7 @@
         body {
             flex-direction: column;
         }
-        /* 触摸优化 */
+        /* Touch optimization */
         
         * {
             -webkit-tap-highlight-color: transparent;
@@ -4773,7 +4773,7 @@
             cursor: pointer;
             -webkit-touch-callout: none;
         }
-        /* 侧边栏 → 底部导航栏 */
+        /* Sidebar -> bottom navigation bar */
         
         .sidebar {
             position: fixed;
@@ -4837,14 +4837,14 @@
             min-width: 16px;
             height: 16px;
         }
-        /* 主区域上移，底部留出导航栏空间 */
+        /* Main area shifts up, bottom space for nav bar */
         
         .main-stage {
             padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px) + 24px);
             min-height: 100vh;
             overflow: visible;
         }
-        /* 顶部导航栏 */
+        /* Top navigation bar */
         
         .top-nav {
             padding: 16px 16px 12px;
@@ -4865,7 +4865,7 @@
             padding: 8px 12px 8px 30px;
             font-size: 13px;
         }
-        /* 视图 padding 缩减 */
+        /* View padding reduced */
         
         .view {
             padding: 0 12px 12px !important;
@@ -4874,7 +4874,7 @@
         #v-chat {
             padding: 0 8px 8px !important;
         }
-        /* 帖子卡片全宽 */
+        /* Post cards full width */
         
         .post-grid {
             display: flex;
@@ -4890,7 +4890,7 @@
             max-height: 200px;
             object-fit: contain;
         }
-        /* 弹窗 */
+        /* Dialog */
         
         .modal {
             width: 94%;
@@ -4914,13 +4914,13 @@
             top: 12px;
             right: 12px;
         }
-        /* 好友布局 */
+        /* Friends layout */
         
         .friends-layout {
             grid-template-columns: 1fr !important;
             gap: 12px;
         }
-        /* 聊天面板全屏 — 手机端专属滑动体验 */
+        /* Chat panel fullscreen -- mobile-only slide experience */
         
         .chat-container {
             flex-direction: column !important;
@@ -4929,7 +4929,7 @@
             position: relative;
             overflow: hidden !important;
         }
-        /* 手机端：侧栏全宽遮罩，联系人选择页 */
+        /* Mobile: sidebar full-width overlay, contact picker */
         .chat-sidebar {
             width: 100% !important;
             max-height: none !important;
@@ -4945,7 +4945,7 @@
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             will-change: transform;
         }
-        /* 选择联系人后侧栏滑出 */
+        /* Sidebar slides out after picking a contact */
         .chat-container.in-conversation .chat-sidebar {
             transform: translateX(-105%);
             opacity: 1;
@@ -4958,7 +4958,7 @@
             flex: 1 !important;
             min-height: 0;
         }
-        /* 手机端：聊天面板从右侧滑入，全屏铺满 */
+        /* Mobile: chat panel slides in from right, fullscreen */
         .is-mobile .chat-container .chat-main {
             width: 100% !important;
             height: 100% !important;
@@ -4978,7 +4978,7 @@
             z-index: 3;
             pointer-events: auto;
         }
-        /* 返回按钮在聊天面板顶部可见 */
+        /* Back button visible at top of chat panel */
         .chat-back-btn {
             display: none;
             align-items: center;
@@ -5000,7 +5000,7 @@
         .chat-container:not(.in-conversation) .chat-back-btn {
             display: none !important;
         }
-        /* 消息区域填满 */
+        /* Message area fills space */
         .is-mobile .chat-container.in-conversation #chat-main-panel {
             width: 100% !important;
             height: 100% !important;
@@ -5024,7 +5024,7 @@
         .msg-bubble audio {
             width: 160px;
         }
-        /* 聊天输入区 */
+        /* Chat input area */
         
         .chat-input-bar {
             padding: 8px 10px;
@@ -5035,7 +5035,7 @@
             font-size: 14px;
             padding: 10px 12px;
         }
-        /* 按钮适配 */
+        /* Button adaptation */
         
         .btn-main,
         .btn-full {
@@ -5053,7 +5053,7 @@
             padding: 8px 12px;
             font-size: 13px;
         }
-        /* 表单 */
+        /* Form */
         
         .form-input {
             font-size: 14px;
@@ -5063,12 +5063,12 @@
             width: 100%;
             right: 0;
         }
-        /* 排行榜 */
+        /* Leaderboard */
         
         .lb-grid {
             grid-template-columns: 1fr !important;
         }
-        /* 个人资料 */
+        /* Profile */
         
         .profile-grid {
             display: flex;
@@ -5079,7 +5079,7 @@
         .profile-card {
             width: 100%;
         }
-        /* 通知弹窗 */
+        /* Notification popup */
         
         #notif-popup {
             left: 8px;
@@ -5091,13 +5091,13 @@
         #notif-popup.show {
             top: 16px;
         }
-        /* 身份牌在移动端缩小 */
+        /* Identity badge shrinks on mobile */
         
         .id-badge {
             font-size: 10px;
             padding: 2px 8px;
         }
-        /* 禁用悬停动画（触摸设备无 hover） */
+        /* Disable hover animations (no hover on touch devices) */
         
         .post-card:hover {
             transform: none;
@@ -5115,13 +5115,13 @@
         .btn-main:active {
             transform: scale(0.96);
         }
-        /* 文件选择按钮增大触摸区域 */
+        /* Larger touch target for file picker button */
         
         input[type="file"] {
             min-height: 44px;
         }
     }
-    /* ── 移动端横屏适配 ── */
+    /* -- Mobile landscape adaptation -- */
     @media (orientation: landscape) and (max-height: 500px) {
         .sidebar {
             padding: 3px 4px;

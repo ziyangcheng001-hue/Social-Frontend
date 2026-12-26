@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <script>
-        // 移动端检测（兼容 WebView / Capacitor / 触摸屏 / 小屏）
+        // Mobile detection (WebView / Capacitor / touchscreen / small screen)
         (function() {
             const ua = navigator.userAgent || '';
             const isMobile = /Android|iPhone|iPad|iPod|webOS|Mobile|Tablet|Capacitor|wv/i.test(ua)
@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="static/css/custom-select.css?v=20260803-portal-1">
     <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
     <script>
-        // 如果 CDN 不可用，尝试从内置文件加载
+        // If CDN unavailable, try loading from bundled files
         if (typeof io === 'undefined') {
             var s = document.createElement('script');
             s.src = '/builtin/socket.io.min.js';
@@ -61,10 +61,10 @@
 
 
 
-    <!-- 视频背景 -->
+    <!-- Video background -->
     <video id="bg-video" loop playsinline muted preload="none" poster="内置文件/视频/Win11 Pro.poster.webp" aria-hidden="true"></video>
 
-    <!-- 音频 -->
+    <!-- Audio -->
     <audio id="bg-music" loop preload="metadata" src="内置文件/mp3/1.mobile.m4a"></audio>
 
     <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
@@ -200,7 +200,7 @@
                     </div>
                 </div>
             </div>
-            <!-- 兼容旧的聊天布局（保留以防万一） -->
+            <!-- Legacy chat layout compatibility (kept just in case) -->
             <div class="chat-layout" style="display:none;">
                 <!-- Conversation list -->
                 <div class="conv-list" id="conv-list">
@@ -270,7 +270,7 @@
         <!-- SETTINGS VIEW -->
         <div class="view" id="v-settings">
             <div class="settings-page">
-                <!-- 顶部标签导航 -->
+                <!-- Top tab navigation -->
                 <div class="settings-tabs-wrapper">
                     <div class="settings-tabs-scroll">
                         <div class="settings-tabs">
@@ -284,7 +284,7 @@
                         </div>
                     </div>
                 </div>
-                <!-- 内容区 -->
+                <!-- Content area -->
                 <div class="settings-content" id="settings-content">
                 </div>
             </div>
@@ -423,7 +423,7 @@
         </div>
     </div>
 
-    <!-- 通知弹窗 (消息弹出) -->
+    <!-- Notification popup (message toast) -->
     <div class="notif-popup" id="notif-popup">
         <img class="np-av" id="np-av" src="">
         <div class="np-body">

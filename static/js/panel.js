@@ -1,4 +1,4 @@
-        // API 地址：指向后端服务器
+        // API base URL: points to backend server
         const isWebView = window.location.protocol === 'file:';
         const configuredServer = isWebView ? localStorage.getItem('YuNi_Server') : '';
         const API = configuredServer || (isWebView ?
@@ -28,14 +28,14 @@
         const bgMusic = document.getElementById('bg-music');
         const panelWallpaper = window.YuNiWallpaper?.attach(bgVideo, { enabled: false });
         window.authCurUser = authCurUser;
-        // 暴露 curUser 更新接口给 auth 脚本使用
+        // Expose curUser update interface for auth script
         window._setCurUser = function(uid) {
             curUser = uid;
             authCurUser = uid;
             window.authCurUser = uid;
         };
 
-        // ── Auth: 自动为所有 API 请求附加身份令牌 ──────────────────────
+        // -- Auth: auto-attach identity token to all API requests ----------------------
         const _origFetch = window.fetch;
         window.fetch = function(url, options = {}) {
             const tok = localStorage.getItem('authToken') || sessionStorage.getItem('authToken') || '';
@@ -108,7 +108,7 @@
             shortcut.remove();
             toast('已下载电脑端快捷方式', 'success');
         }
-        // 视频背景初始化和音乐交互触发
+        // Video background init and music interaction trigger
         let _musicStarted = false;
 
         function tryPlayMusic() {
@@ -120,7 +120,7 @@
                 }).catch(() => {});
             }
         }
-        // 任意交互尝试触发音乐
+        // Any interaction tries to trigger music
         document.addEventListener('click', tryPlayMusic, {
             once: false
         });
@@ -153,10 +153,10 @@
             _updateSettingsTabs();
             renderExplore();
             beatHeart();
-            // ── 页面恢复时重启推流（修复移动端切后台/锁屏后断连） ──
+            // -- Restart stream on page restore (fixes mobile background/lock disconnect) --
             document.addEventListener('visibilitychange', function() {
                 if (document.hidden) return;
-                // 重连 SSE
+                // Reconnect SSE
                 if (!_sseSrc && !_fallbackPoll && window.location.protocol !== 'file:') {
                     initPushStream();
                 }
@@ -166,15 +166,15 @@
                     if (!window.chatITV) { window.chatITV = setInterval(function() { Chat.sync(); }, 2000); }
                 }
             });
-            // ── 统一推流（retwis 风格 fan-out SSE） ──
+            // -- Unified stream (retwis-style fan-out SSE) --
             initPushStream();
             if (typeof Chat !== 'undefined' && Chat.init) await Chat.init();
-            // 初始化排行榜
+            // Initialize leaderboard
             const createBtn = document.getElementById('lb-create-btn');
             if (createBtn && isAdmin) createBtn.style.display = 'inline-block';
             setInterval(checkMsgPopup, 6000);
             setInterval(refreshSocialState, 30000);
-            // 草稿自动保存
+            // Draft autosave
             const pubText = document.getElementById('pub-txt');
             if (pubText) {
                 pubText.addEventListener('input', () => {
@@ -184,13 +184,13 @@
                 });
             }
             initPubDropZone();
-            // 在线状态定时刷新 — 只更新状态点不重建列表
+            // Presence refresh timer -- only update status dots, no list rebuild
             setInterval(() => {
                 if (labState.show_online) {
                     const hovered = document.querySelector('.friend-item:hover, .conv-item:hover');
                     if (!hovered) {
                         syncUsers().then(() => {
-                            // 只改在线状态点颜色，不触发全量 renderFriends 重建
+                            // Only change presence dot color, no full renderFriends rebuild
                             document.querySelectorAll('.friend-item[data-uid]').forEach(el => {
                                 const uid = el.dataset.uid;
                                 const u = users[uid];
@@ -212,7 +212,7 @@
 
         window.addEventListener('load', doBoot);
 
-        // 卡片入场动画结束后清除内联 animation，释放 transform 以便 hover 缩放过渡
+        // After card entrance animation, clear inline animation to free transform for hover scale
         document.addEventListener('animationend', e => {
             if (e.animationName === 'cardIn') e.target.style.animation = '';
         });
@@ -439,7 +439,7 @@
             document.getElementById('edit-bio').value = me.bio || '';
             dndOn = !!me.dnd;
             updateDNDUI();
-            // 欢迎音效
+            // Welcome sound
             if (getSetting('welcome_sound') === 'true') {
                 try {
                     const s = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAf39/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B/f3+Af39/gH9/f4B');
@@ -447,7 +447,7 @@
                     s.play().catch(() => {});
                 } catch (e) {}
             }
-            // 桌面通知权限预请求
+            // Desktop notification permission pre-request
             if (getSetting('desktop_notify') === 'true' && 'Notification' in window && Notification.permission === 'default') {
                 Notification.requestPermission();
             }
@@ -508,10 +508,10 @@
             el.style.outline = '4px solid var(--accent)';
             setTimeout(() => el.style.outline = '', 2000);
             if (cid) {
-                // 先打开评论区并加载，加载完毕再滚动到具体评论
+                // Open comments and load first, then scroll to specific comment
                 setTimeout(() => {
                     toggleComments(pid, true);
-                    // 等评论 DOM 渲染完毕
+                    // Wait for comment DOM to render
                     const waitForCmt = (retries) => {
                         const cmt = document.getElementById('cmt-' + cid);
                         if (cmt) {
@@ -588,7 +588,7 @@
                 loadLeaderboard();
                 const createBtn = document.getElementById('lb-create-btn');
                 if (createBtn) createBtn.style.display = isAdmin ? 'inline-block' : 'none';
-                // 每分钟自动刷新，但数据不变时跳过 innerHTML 重建
+                // Auto-refresh every minute, skip innerHTML rebuild if data unchanged
                 if (window.lbInterval) clearInterval(window.lbInterval);
                 window.lbInterval = setInterval(() => {
                     const body = document.getElementById('lb-body');
@@ -618,7 +618,7 @@
             }
         }
 
-        // ── 统一推流：SSE 实时推送 + WebSocket 降级 + 轮询兜底 ──────
+        // -- Unified stream: SSE realtime + WebSocket fallback + polling backup ------
         let _sseSrc = null;
         let _fallbackPoll = null;
         let _recommendRefreshTimer = null;
@@ -762,7 +762,7 @@
 
         function receiveRealtimePost(post) {
             if (!post || !post.id || allPosts.some(item => item.id === post.id)) return;
-            // 新帖交给推荐接口决定位置，避免按时间插队后再次跳序。
+            // New posts go through recommendation for placement, avoiding time-insert reorder jumps.
             queueRecommendationRefresh();
         }
 
@@ -882,7 +882,7 @@
             const pinnedAnnouncements = allPosts.filter(p => p.pinned && p.announcement).sort((a, b) => (b.time || 0) - (a.time || 0));
             const pinnedPosts = allPosts.filter(p => p.pinned && !p.announcement).sort((a, b) => (b.time || 0) - (a.time || 0));
             const regularPosts = allPosts.filter(p => !p.pinned);
-            // /recommend 已经完成个性化推流，普通帖子保持服务端顺序。
+            // /recommend already does personalized streaming; normal posts keep server order.
             allPosts = pinnedAnnouncements.concat(pinnedPosts, regularPosts);
             const grid = document.getElementById('explore-grid');
             grid.innerHTML = '';
@@ -923,7 +923,7 @@
             _loadingMore = false;
         }
 
-        // 预加载：滚动到接近底部时自动加载下一页
+        // Preload: auto-load next page near bottom
         let _preloadObs = null;
 
         function setupPreload() {
@@ -1187,7 +1187,7 @@
         }
 
         function toggleComments(arg1, arg2) {
-            // 兼容两种调用：toggleComments(btn, pid)  或  toggleComments(pid, open)
+            // Support both calls: toggleComments(btn, pid) or toggleComments(pid, open)
             let btn, pid, forceOpen;
             if (typeof arg1 === 'string') { pid = arg1; forceOpen = arg2; btn = document.querySelector('.post-card[data-pid="' + pid + '"] .card-actions .action-btn:nth-child(3)'); }
             else { btn = arg1; pid = arg2; forceOpen = false; }
@@ -1220,7 +1220,7 @@
             const replyToName = c.reply_uid ? (users[c.reply_uid] || {}).nickname || c.reply_uid : '';
             const replyHint = replyToName ? ` <span style="color:var(--accent);font-size:11px;">回复 @${esc(replyToName)}</span>` : '';
             const safeUid = (c.uid || '').replace(/'/g, "'");
-            // 帖主、评论作者、管理员可删评论
+            // Post author, comment author, admin can delete comments
             const canDel = c.uid === curUser || curUser === postAuthor || isAdmin;
             const delItem = canDel ? `<div class="ctx-item red" onclick="event.stopPropagation();delComment('${pid}','${c.id}');closeCmtMenu('${c.id}')"> 删除</div>` : '';
             const commentLikes = Array.isArray(c.likes) ? c.likes : [];
@@ -1253,10 +1253,10 @@
                 list.innerHTML = '<div style="font-size:13px;color:var(--text-3);padding:4px 0;">还没有评论，来第一个吧</div>';
                 return;
             }
-            // 分离顶层评论和子回复
+            // Separate top-level comments and child replies
             const topLevel = comments.filter(c => !c.reply_to);
             const replies = comments.filter(c => c.reply_to);
-            // 应用评论排序设置
+            // Apply comment sort setting
             const csort = getSetting('comment_sort');
             if (csort === 'oldest') topLevel.sort((a, b) => (a.time || 0) - (b.time || 0));
             else if (csort === 'popular' || csort === 'likes') topLevel.sort((a, b) => (Array.isArray(b.likes) ? b.likes.length : Number(b.likes) || 0) - (Array.isArray(a.likes) ? a.likes.length : Number(a.likes) || 0));
@@ -1264,7 +1264,7 @@
             let html = '';
             topLevel.forEach(c => {
                 html += renderOneComment(c, pid, false, postAuthor);
-                // 渲染该评论的所有子回复
+                // Render all child replies of this comment
                 const childReplies = replies.filter(r => r.reply_to === c.id);
                 childReplies.forEach(r => { html += renderOneComment(r, pid, true, postAuthor); });
             });
@@ -1272,8 +1272,8 @@
         }
         async function delComment(pid, cid) {
             if (!confirm('确定删除这条评论？')) return;
-            // 先关闭评论菜单
-            // 先请求后端，成功后播放动画移除 DOM；失败则不做任何 UI 变动
+            // Close comment menu first
+            // Request backend first; on success animate DOM removal; on failure no UI change
             try {
                 const r = await fetch(`${API}/admin/delete-comment`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -1281,14 +1281,14 @@
                 });
                 const d = await r.json();
                 if (r.ok) {
-                    // 关闭菜单、更新本地数据
+                    // Close menu, update local data
                     const dd = document.getElementById('cmd-' + cid);
                     if (dd) closeCommentDropdown(dd);
                     const p = allPosts.find(x => x.id === pid);
                     if (p) {
                         p.comments = (p.comments || []).filter(c => c.id !== cid && c.reply_to !== cid);
                     }
-                    // 播放 CSS 渐隐+收缩动画，结束再移除 DOM
+                    // Play CSS fade+shrink animation, remove DOM after
                     const el = document.getElementById('cmt-' + cid);
                     if (el) {
                         el.style.maxHeight = el.offsetHeight + 'px';
@@ -1416,7 +1416,7 @@
         }
 
         async function sendComment(pid, replyToId, replyToUid, textOverride) {
-            // 优先使用 _replyCtx
+            // Prefer _replyCtx
             var ctxReplyToId = replyToId;
             var ctxReplyToUid = replyToUid;
             if (!ctxReplyToId && _replyCtx && _replyCtx.pid === pid) {
@@ -1459,7 +1459,7 @@
                     const p = allPosts.find(x => x.id === pid);
                     if (p) {
                         p.comments = d.post.comments;
-                        // 增量追加新评论，不全量 renderComments 重绘已有评论
+                        // Incrementally append new comment, no full renderComments redraw
                         const newCmt = d.comment || d.post.comments.find(c => c.client_id === clientId);
                         if (newCmt) {
                             const pendingEl = document.getElementById(`cmt-${clientId}`);
@@ -1467,7 +1467,7 @@
                                 pendingEl.id = 'cmt-' + newCmt.id;
                                 pendingEl.classList.remove('is-pending');
                             } else if (list && !document.getElementById(`cmt-${newCmt.id}`)) {
-                                // 移除"还没有评论"占位提示
+                                // Remove "no comments yet" placeholder
                                 const empty = list.querySelector('[style*="text-3"]');
                                 if (empty) empty.remove();
                                 const container = document.createElement('div');
@@ -1482,7 +1482,7 @@
                             }
                         }
                     }
-                    // 清除回复上下文
+                    // Clear reply context
                     if (ctxReplyToId) {
                         clearReplyCtx(pid);
                     }
@@ -1508,7 +1508,7 @@
             var u = users[uid] || {};
             var name = u.nickname || uid;
             _replyCtx = { pid: pid, replyToId: commentId, replyToUid: uid, replyToName: name };
-            // 优先使用评论区内的输入框，体验更连贯
+            // Prefer in-comments input for smoother experience
             const ci = document.getElementById('ci-' + pid);
             if (ci) {
                 ci.placeholder = `回复 @${name}…`;
@@ -1873,7 +1873,7 @@
         }
 
         async function doPub() {
-            // 如果是回复评论，走评论发送逻辑
+            // If replying to a comment, use comment send logic
             if (_replyCtx) {
                 const txt = (document.getElementById('pub-txt').value || '').trim();
                 if (!txt) { toast('请写点内容', 'error'); return; }
@@ -1963,7 +1963,7 @@
         }
 
         // ── FRIENDS ───────────────────────────────────────────────────────
-        // 可折叠列表工具
+        // Collapsible list utility
         const _listCache = {};
         function renderCollapsedList(el, items, renderFn, limit, listId) {
             if (!items.length) return false;
@@ -2275,7 +2275,7 @@
             renderBlockList();
         }
 
-        // ── CHAT（左侧列表 + 消息区由 Chat 对象渲染，接口走 /api/chat/* 与 /api/msgs/*）──
+        // -- CHAT (left list + message area rendered by Chat object, APIs /api/chat/* and /api/msgs/*) --
         async function loadConversations() {
             if (typeof Chat !== 'undefined' && Chat.loadContacts) await Chat.loadContacts();
         }
@@ -2293,7 +2293,7 @@
             }
             clearInterval(chatPollTimer);
             chatPollTimer = null;
-            // 确保 Chat 已初始化再 pick
+            // Ensure Chat initialized before pick
             if (typeof Chat !== 'undefined' && Chat.pick) {
                 if (!Chat.me) { Chat.me = curUser; await Chat.loadContacts(); }
                 Chat.pick(username);
@@ -2648,7 +2648,7 @@
                     const r = await fetch(`${API}/posts?uid=${curUser}&caller=${curUser}`);
                     posts = (await r.json()).posts || [];
                 } else {
-                    // 喜欢 / 收藏：获取所有帖子然后筛选
+                    // Likes / favorites: fetch all posts then filter
                     const r = await fetch(`${API}/posts?per=50&caller=${curUser}`);
                     const all = (await r.json()).posts || [];
                     posts = all.filter(p => (tab === 'likes' ? p.likes : p.stars || []).includes(curUser));
@@ -2809,7 +2809,7 @@
                 btns = `<button class="btn-full secondary" onclick="doUnblock('${username}');closeModal('m-user-profile')">解除屏蔽</button>`;
             }
             document.getElementById('up-actions').innerHTML = btns;
-            // 加载该用户的帖子
+            // Load this user's posts
             const postsDiv = document.getElementById('up-posts');
             if (postsDiv) {
                 postsDiv.innerHTML = '<div style="text-align:center;color:var(--text-3);font-size:12px;">加载中…</div>';
@@ -3348,11 +3348,11 @@
                 updateDNDUI();
             }
             if (id === 'm-pub') {
-                // 默认隐私设置
+                // Default privacy settings
                 const defPriv = getSetting('default_privacy');
                 const privSel = document.getElementById('pub-priv');
                 if (privSel && defPriv) privSel.value = defPriv;
-                // 自动保存草稿
+                // Autosave draft
                 if (getSetting('draft_auto_save') === 'true') {
                     const draft = localStorage.getItem(`YuNi_Draft_${curUser}`);
                     if (draft) document.getElementById('pub-txt').value = draft;
@@ -3393,7 +3393,7 @@
             }
             currentSettingsTab = null;
             _emailInfoCache = null;
-            // 先通知服务端撤销会话并立即清除在线状态，再跳转登录页。
+            // Notify server to revoke session and clear presence immediately, then go to login.
             try {
                 await fetch(`${API}/../auth/logout`, { method: 'GET', credentials: 'include', keepalive: true });
             } catch (e) {}
@@ -3436,12 +3436,12 @@
         function fixImgUrl(url) {
             if (!url) return '';
             if (url.startsWith('/')) return url;
-            // 保留远程服务器的完整URL（如 PythonAnywhere），本地开发地址提取路径
+            // Keep full remote server URL (e.g. PythonAnywhere); local dev address extracts path
             if (url.startsWith('https://') || url.startsWith('http://')) {
                 try {
                     const u = new URL(url);
                     if (u.hostname === '127.0.0.1' || u.hostname === 'localhost') return u.pathname;
-                    return url; // 外部服务器保留完整URL以确保跨域加载
+                    return url; // External server keeps full URL for cross-origin loading
                 } catch(e) { return url; }
             }
             return url;
@@ -3466,14 +3466,14 @@
         }
 
         function toast(msg, type = '', dur = 3000) {
-            // 桌面通知
+            // Desktop notifications
             if (getSetting('desktop_notify') === 'true' && 'Notification' in window && Notification.permission === 'granted') {
                 try {
                     const preview = getSetting('notify_preview') === 'true' ? msg : '你有新的通知';
                     new Notification('屿你 YuNi', { body: preview, icon: 'https://api.dicebear.com/7.x/avataaars/svg?seed=YuNi' });
                 } catch(e) {}
             }
-            // 触觉反馈
+            // Haptic feedback
             if (getSetting('haptic_feedback') === 'true' && navigator.vibrate) {
                 try { navigator.vibrate(type === 'error' ? [50,30,50] : 15); } catch(e) {}
             }
@@ -3503,7 +3503,7 @@
         }
 
         // ═════════════════════════════════════════════════════════════════
-        // 主面板内置 Chat（对象字面量）— 对接现有 /api/chat/* 列表 + /api/msgs/thread 与 /api/msgs/send/v2
+        // Main panel built-in Chat (object literal) -- connects to /api/chat/* list + /api/msgs/thread and /api/msgs/send/v2
         // ═════════════════════════════════════════════════════════════════
         const Chat = {
             me: null,
@@ -3557,7 +3557,7 @@
                 if (box && !this.target && !this.groupTarget) {
                     box.innerHTML = '<div style="padding:40px;text-align:center;color:var(--text-3);font-size:14px;"></div>';
                 }
-                // 手机端初始化时确保返回按钮隐藏
+                // Ensure back button hidden on mobile init
                 if (window.__IS_MOBILE__) {
                     const backBtn = document.getElementById('chat-back-btn');
                     if (backBtn) backBtn.style.display = 'none';
@@ -3808,7 +3808,7 @@
                 activeChatUser = uid;
                 clearInterval(chatPollTimer);
                 chatPollTimer = null;
-                // 移动端：选中联系人后隐藏侧栏，显示聊天面板
+                // Mobile: after picking contact hide sidebar, show chat panel
                 const container = document.querySelector('.chat-container');
                 const backBtn = document.getElementById('chat-back-btn');
                 const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -3822,7 +3822,7 @@
                         if (isMobile && backBtn) backBtn.style.display = 'none';
                     }
                 }
-                // 切换联系人前清空旧消息，防止新旧会话消息混排
+                // Clear old messages before switching contact to avoid mixing threads
                 if (box && uid !== prevTarget) {
                     this._showDirectThread(box, uid);
                 }
@@ -3944,7 +3944,7 @@
             </div>`;
                 header.style.display = 'flex';
             },
-            // 渲染单条消息 HTML（内容部分，不包含 .msg-row 容器）
+            // Render single message HTML (content only, without .msg-row container)
             _renderRecallControl(m, isGroup) {
                 const sender = isGroup ? m.uid : m.from;
                 const age = Date.now() / 1000 - Number(m.time || 0);
@@ -4059,7 +4059,7 @@
                     const msgs = Array.isArray(raw) ? raw : [];
                     const latestMine = [...msgs].reverse().find(m => m.from === this.me);
                     const latestMineId = latestMine ? latestMine.id : null;
-                    // 强化哈希：纳入最后一条的 recalled/read 状态，防止撤回/已读后不刷新
+                    // Stronger hash: include last message recalled/read state so recall/read refreshes
                     const last = msgs[msgs.length - 1] || {};
                     const receiptHash = msgs
                         .filter(m => m.from === this.me)
@@ -4073,10 +4073,10 @@
                         this._cacheDirectThread(box, target);
                         return;
                     }
-                    // 增量追加：已有消息不动，只追加新消息
+                    // Incremental append: existing messages untouched, only append new
                     const existingIds = new Set();
                     box.querySelectorAll('.msg-row[data-id]').forEach(el => existingIds.add(el.dataset.id));
-                    // 同时更新已撤回的消息气泡内容
+                    // Also update recalled message bubble content
                     box.querySelectorAll('.msg-row[data-id]').forEach(el => {
                         const mid = el.dataset.id;
                         const serverMsg = msgs.find(m => m.id === mid);
@@ -4172,7 +4172,7 @@
                 i.value = '';
                 const target = this.target;
                 const clientId = 'm_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 9);
-                // 处理消息引用：将 quotingMsgId 带上，发送后清除引用状态
+                // Handle message quoting: carry quotingMsgId, clear quote state after send
                 const quoteId = quotingMsgId || '';
                 const quoteText = quotingMsgText || '';
                 if (quoteId) { i.placeholder = '发送私信…'; quotingMsgId = ''; quotingMsgText = ''; }
@@ -4197,22 +4197,22 @@
                         toast(d.msg || '发送失败', 'error');
                         optimistic.classList.add('is-failed');
                         optimistic.querySelector('.msg-time').textContent = '发送失败';
-                        i.value = text; // 恢复输入
-                        // 恢复引用状态
+                        i.value = text; // Restore input
+                        // Restore quote state
                         if (quoteId) { quotingMsgId = quoteId; quotingMsgText = quoteText; i.placeholder = `引用: ${quotingMsgText}...`; }
                         return;
                     }
-                    // 增量追加本端消息（不再全量刷新，避免打断已有动画）
+                    // Incrementally append own message (no full refresh, avoids interrupting animations)
                     if (d.msg) this.receive(d.msg);
                 } catch (e) {
                     toast('发送失败，请检查网络连接', 'error');
                     optimistic.classList.add('is-failed');
                     optimistic.querySelector('.msg-time').textContent = '发送失败';
-                    i.value = text; // 恢复输入
+                    i.value = text; // Restore input
                     if (quoteId) { quotingMsgId = quoteId; quotingMsgText = quoteText; i.placeholder = `引用: ${quotingMsgText}...`; }
                     return;
                 }
-                // 只更新侧边栏（已增量），不重取整条线程
+                // Only update sidebar (already incremental), do not refetch whole thread
                 this._cacheDirectThread(box, target);
             },
             async sendImage() {
@@ -4270,7 +4270,7 @@
         };
 
         // ══════════════════════════════════════════════════════════════
-        // 全局增强状态
+        // Global enhancement state
         // ══════════════════════════════════════════════════════════════
         // Management is isolated at /GLY; the social panel never exposes admin controls.
         const isAdmin = false;
@@ -4283,7 +4283,7 @@
         let popupInteractionType = null;
 
         // ══════════════════════════════════════════════════════════════
-        // 身份牌渲染
+        // Identity badge rendering
         // ══════════════════════════════════════════════════════════════
         function getIdentityLabel(card) {
             const m = { none: '无身份牌', other: '其他身份牌', vip: 'VIP', svip: 'SVIP' };
@@ -4498,7 +4498,7 @@
             } catch (e) { toast('删除失败', 'error'); }
         }
 
-        // ── 违禁词管理 ─────────────────────────────────────────────
+        // -- Banned-word management ---------------------------------------------
         let bannedWordsData = { explicit: [], hidden: [] };
 
         async function loadBannedWords() {
@@ -4555,7 +4555,7 @@
             } catch (e) { toast('操作失败', 'error'); }
         }
 
-        // ── 管理员仪表盘新增功能 ─────────────────────────────────────────
+        // -- Admin dashboard new features ----------------------------------------
         async function loadAdminStats() {
             try {
                 const r = await fetch(`${API}/admin/stats`);
@@ -4700,12 +4700,12 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 通知弹窗
+        // Notification popup
         // ══════════════════════════════════════════════════════════════
         function showNotifPopup(fromUid, text, avatar) {
-            if (typeof activeChatUser !== 'undefined' && activeChatUser === fromUid) return; // 正在查看该对话，不弹
+            if (typeof activeChatUser !== 'undefined' && activeChatUser === fromUid) return; // Viewing this conversation, do not toast
             const u = users[fromUid] || {};
-            if (((users[curUser] || {}).muted_convs || []).includes(fromUid)) return; // 已免打扰
+            if (((users[curUser] || {}).muted_convs || []).includes(fromUid)) return; // Muted
             popupGroupId = null;
             popupPostId = null;
             popupInteractionType = null;
@@ -4794,7 +4794,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 三横线菜单（私聊）
+        // Hamburger menu (DM)
         // ══════════════════════════════════════════════════════════════
         function toggleTrioMenu() {
             const menu = document.getElementById('trio-menu');
@@ -4871,7 +4871,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 消息引用
+        // Message quoting
         // ══════════════════════════════════════════════════════════════
         let quotingMsgId = '';
         let quotingMsgText = '';
@@ -4888,7 +4888,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 排行榜
+        // Leaderboard
         // ══════════════════════════════════════════════════════════════
         async function loadLeaderboard() {
             try {
@@ -4905,7 +4905,7 @@
                 }).join('');
                 const hotLb = lbs.find(l => l.id === 'hot') || lbs[0];
                 if (hotLb) renderLbEntries(hotLb);
-                // 管理员图片管理
+                // Admin image management
                 const imgActions = document.getElementById('lb-admin-actions');
                 if (imgActions && isAdmin && lbs.length) {
                     const cur = lbs[0];
@@ -4941,7 +4941,7 @@
                 <div class="lb-score">${e.score} 热度</div>
             </div>`;
             }).join('') || '<div style="text-align:center;color:var(--text-3);padding:40px;">暂无排行数据</div>';
-            // 右侧图片
+            // Right-side image
             const imgs = document.getElementById('lb-images');
             if (imgs) imgs.innerHTML = (lb.images || []).map(u => `<img src="${u}" onclick="openLightbox('${u}')">`).join('');
         }
@@ -5002,7 +5002,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 公告
+        // Announcement
         // ══════════════════════════════════════════════════════════════
         let announcements = [];
         async function loadAnnouncements() {
@@ -5100,7 +5100,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 视频发送辅助
+        // Video send helper
         // ══════════════════════════════════════════════════════════════
         function triggerVideoInput(inputId) {
             const inp = document.getElementById(inputId);
@@ -5108,12 +5108,12 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // 更新 showUserProfile 显示管理员按钮
+        // Update showUserProfile to show admin button
         // ══════════════════════════════════════════════════════════════
         const _origShowUserProfile = showUserProfile;
         showUserProfile = async function (username) {
             await _origShowUserProfile(username);
-            // 添加管理按钮（仅管理员可见，且不能管理其他管理员）
+            // Add admin button (admins only, cannot manage other admins)
             const actions = document.getElementById('up-actions');
             if (actions && isAdmin && username !== curUser && (users[username] || {}).role !== 'admin') {
                 actions.innerHTML += `<button class="btn-full" style="background:var(--orange);color:#fff;margin-top:6px;" onclick="openAdminPanel('${username}')"> 管理</button>`;
@@ -5121,12 +5121,12 @@
         };
 
         // ══════════════════════════════════════════════════════════════
-        // 更新 buildPostCard 添加身份牌 + 管理员删除按钮
+        // Update buildPostCard to add identity badge + admin delete button
         // ══════════════════════════════════════════════════════════════
         const _origBuildPostCard = buildPostCard;
         buildPostCard = function (p) {
             const card = _origBuildPostCard(p);
-            // 添加作者身份牌（非none才显示）
+            // Add author identity badge (only if not none)
             const nameEl = card.querySelector('.card-name');
             if (nameEl && users[p.author]) {
                 const u = users[p.author];
@@ -5136,7 +5136,7 @@
                     nameEl.insertAdjacentHTML('afterend', badge);
                 }
             }
-            // 管理员删除按钮
+            // Admin delete button
             if (isAdmin) {
                 const actions = card.querySelector('.card-actions');
                 if (actions) {
@@ -5152,7 +5152,7 @@
         };
 
         // ══════════════════════════════════════════════════════════════
-        // 消息弹出通知轮询
+        // Message toast polling
         let lastUnreadCount = 0;
         async function checkMsgPopup() {
             if (!curUser) return;
@@ -5161,7 +5161,7 @@
                 const d = await r.json();
                 const newCount = d.msgs || 0;
                 if (newCount > lastUnreadCount && !activeChatUser) {
-                    // 有新消息，但不在私聊界面，尝试获取最新消息
+                    // New message but not in DM view; try fetching latest message
                     try {
                         const cr = await fetch(`${API}/msgs/threads?uid=${curUser}`);
                         const convs = await cr.json();
@@ -5179,7 +5179,7 @@
         }
 
         // ══════════════════════════════════════════════════════════════
-        // ── 设置页面 (50+ 功能) ─────────────────────────────────────
+        // -- Settings page (50+ features) -------------------------------------
         // ══════════════════════════════════════════════════════════════
         let currentSettingsTab = null;
         let _emailInfoCache = null;
@@ -5249,7 +5249,7 @@
             const body = document.body;
             const bool = (val === 'true' || val === true);
             switch (key) {
-                // ── 外观 ──
+                // -- Appearance --
                 case 'font_size': root.style.setProperty('--font-base', val); break;
                 case 'font_family':
                     const fonts = { default: "'Noto Sans SC',-apple-system,sans-serif", serif: "'Noto Serif SC',Georgia,serif", mono: "'SF Mono','Cascadia Code',Consolas,monospace", rounded: "'Quicksand','Noto Sans SC',sans-serif" };
@@ -5284,14 +5284,14 @@
                 case 'app_glassmorphism': body.classList.toggle('no-glass', !bool); break;
                 case 'app_list_animation': body.classList.toggle('no-list-anim', !bool); break;
                 case 'app_sticky_header': body.classList.toggle('no-sticky-hdr', !bool); break;
-                // ── 隐私 ──
+                // -- Privacy --
                 case 'prv_hide_online_status': body.classList.toggle('hide-online', bool); break;
                 case 'prv_location_hidden': body.classList.toggle('hide-location', bool); break;
                 case 'show_last_seen': body.classList.toggle('hide-last-seen', !bool); break;
-                // ── 通知 ──
+                // -- Notifications --
                 case 'sound_notify': body.classList.toggle('mute-sound', !bool); break;
                 case 'notify_vibrate': body.classList.toggle('no-vibrate', !bool); break;
-                // ── 辅助 ──
+                // -- Accessibility --
                 case 'acc_high_contrast': body.classList.toggle('high-contrast', bool); break;
                 case 'acc_large_text': body.classList.toggle('large-text', bool);
                     if (bool) root.style.setProperty('--font-base', '20px'); else applySettingLive('font_size', getSetting('font_size')); break;
@@ -5301,7 +5301,7 @@
                 case 'acc_one_hand_mode': body.classList.toggle('one-hand-mode', bool); break;
                 case 'acc_screen_reader': body.classList.toggle('screen-reader-opt', bool); break;
                 case 'acc_color_correction': body.classList.toggle('color-correct', bool); break;
-                // ── 新增功能 ──
+                // -- New features --
                 case 'confirm_before_exit': body.classList.toggle('confirm-exit', bool); break;
                 case 'text_selection': body.classList.toggle('allow-select', bool); break;
                 case 'custom_scrollbar': body.classList.toggle('custom-scroll', bool); break;
@@ -5316,7 +5316,7 @@
                     if (val !== 'none') body.classList.add('page-trans-' + val); break;
                 case 'timestamp_format': body.classList.toggle('abs-time', val === 'absolute'); break;
                 case 'profile_bg_blur': body.classList.toggle('no-profile-blur', !bool); break;
-                // ── 隐私 (扩展) ──
+                // -- Privacy (extended) --
                 case 'default_privacy': break; // read at publish time
                 case 'dm_permission':
                     body.classList.remove('dm-everyone', 'dm-friends', 'dm-none');
@@ -5333,7 +5333,7 @@
                 case 'prv_hide_comments': body.classList.toggle('hide-my-comments', bool); break;
                 case 'prv_hide_collections': body.classList.toggle('hide-my-stars', bool); break;
                 case 'share_confirm': body.classList.toggle('share-confirm-on', bool); break;
-                // ── 通知 (扩展) ──
+                // -- Notifications (extended) --
                 case 'desktop_notify':
                     if (bool && 'Notification' in window && Notification.permission === 'default') {
                         Notification.requestPermission();
@@ -5361,7 +5361,7 @@
                     if (val !== 'newest') body.classList.add('csort-' + val); break;
                 case 'welcome_sound': body.classList.toggle('welcome-sound-on', bool); break;
                 case 'haptic_feedback': body.classList.toggle('haptic-on', bool); break;
-                // ── 消息&聊天 ──
+                // -- Messages & chat --
                 case 'msg_bubble_style':
                     body.classList.remove('bubble-modern', 'bubble-classic', 'bubble-minimal');
                     if (val !== 'modern') body.classList.add('bubble-' + val); break;
@@ -5372,7 +5372,7 @@
                     body.classList.remove('thread-flat', 'thread-nested', 'thread-chrono');
                     if (val !== 'flat') body.classList.add('thread-' + val); break;
                 case 'double_click_reply': body.classList.toggle('dbl-click-reply', bool); break;
-                // ── 内容&浏览 ──
+                // -- Content & browsing --
                 case 'gif_autoplay': body.classList.toggle('no-gif-autoplay', !bool); break;
                 case 'image_quality':
                     body.classList.remove('img-high', 'img-medium', 'img-low');
@@ -5381,18 +5381,18 @@
                     body.classList.remove('vid-always', 'vid-wifi', 'vid-never');
                     body.classList.add('vid-' + val); break;
                 case 'draft_auto_save': body.classList.toggle('draft-autosave-on', bool); break;
-                // ── 辅助 (扩展) ──
+                // -- Accessibility (extended) --
                 case 'acc_sound_vibrate': body.classList.toggle('no-sound-vib', !bool); break;
                 case 'acc_auto_play_video': body.classList.toggle('no-autoplay-vid', !bool); break;
                 case 'acc_playback_speed': root.style.setProperty('--playback-speed', val); break;
                 case 'acc_show_grid_lines': body.classList.toggle('show-grid-lines', bool); break;
                 case 'acc_voice_input': body.classList.toggle('voice-input-on', bool); break;
                 case 'acc_swipe_actions': body.classList.toggle('no-swipe', !bool); break;
-                // ── 存储 (扩展) ──
+                // -- Storage (extended) --
                 case 'str_auto_clean': body.classList.toggle('auto-clean-on', bool); break;
                 case 'str_offline_mode': body.classList.toggle('offline-mode-on', bool); break;
                 case 'str_cache_limit': break; // informational, read for cache warnings
-                // ── 账号安全 ──
+                // -- Account security --
                 case 'acc_login_notify': body.classList.toggle('login-notify-on', bool); break;
                 case 'acc_activity_log': body.classList.toggle('activity-log-on', bool); break;
                 case 'acc_session_ttl': break; // server-driven
@@ -5419,7 +5419,7 @@
 
         let _settingsBehaviorsInitted = false;
         function initSettingsBehaviors() {
-            // 防止重复调用导致事件监听器叠加和内存泄漏
+            // Prevent duplicate calls stacking listeners and leaking memory
             if (_settingsBehaviorsInitted) return;
             _settingsBehaviorsInitted = true;
             // confirm_before_exit
@@ -5472,8 +5472,8 @@
             }
         }
 
-        // ── i18n 翻译引擎 ─────────────────────────────────────────────────
-        // 翻译键只收录与中文不同的英文文本，中文原文字段复用不重复冗余
+        // -- i18n translation engine -------------------------------------------------
+        // Translation keys only store English differing from Chinese; Chinese source fields reused, no redundancy
         var I18N = {};
         I18N['zh-CN'] = {};
         I18N['en'] = {
@@ -5574,7 +5574,7 @@
             </div>`;
         }
 
-        // ── 账号安全 (26功能) ────────────────────────
+        // -- Account security (26 features) -----------------------
         function renderAccountSection(ct) {
             if (_emailInfoCache) {
                 _renderAccountHTML(ct, _emailInfoCache);
@@ -5856,7 +5856,7 @@
             toast('统计已刷新', 'success');
         }
 
-        // ── 隐私设置 ────────────────────────
+        // -- Privacy settings -----------------------
         function renderPrivacySection(ct) {
             ct.innerHTML = `<h2 class="settings-section-title"> 隐私设置</h2>
             <div class="settings-card"><h4>在线状态</h4><div class="s-desc">控制其他用户能否看到你的在线状态</div>
@@ -5895,7 +5895,7 @@
             }, 50);
         }
 
-        // ── 外观设置 ────────────────────────
+        // -- Appearance settings -----------------------
         function renderAppearanceSection(ct) {
             const isDark = document.body.classList.contains('dark');
             const pro = currentUserIsPro();
@@ -5933,7 +5933,7 @@
             saveLab(); applyLab();
             toast(labState.wallpaper ? '动态壁纸已开启' : '动态壁纸已关闭', 'success');
         }
-        // ── 通知管理 (22功能) ────────────────────────
+        // -- Notification management (22 features) -----------------------
         function renderNotificationsSection(ct) {
             ct.innerHTML = `<h2 class="settings-section-title"> 通知管理</h2>
             <div class="settings-card"><h4>提醒方式</h4>
@@ -5975,7 +5975,7 @@
             } catch (e) { toast('网络错误', 'warn'); }
         }
 
-        // ── 存储管理 (16功能) ────────────────────────
+        // -- Storage management (16 features) -----------------------
         function renderStorageSection(ct) {
             let cacheSize = 0;
             try { for (let k in localStorage) { if (localStorage.hasOwnProperty(k)) cacheSize += (localStorage[k].length + k.length) * 2; } } catch (e) {}
@@ -6046,7 +6046,7 @@
             switchSettingsTab('storage', document.querySelector('.settings-tab[data-section="storage"]'));
         }
 
-        // ── 语言设置 ────────────────────────────────────
+        // -- Language settings -----------------------------------
         function renderLanguageSection(ct) {
             const cur = _lang();
             const langs = [
@@ -6081,7 +6081,7 @@
             saveLab(); applyLab();
         }
 
-        // ── 辅助功能 ────────────────────────
+        // -- Accessibility features -----------------------
         function renderAccessibilitySection(ct) {
             ct.innerHTML = `<h2 class="settings-section-title"> 辅助功能</h2>
             <div class="settings-card"><h4>交互辅助</h4>
